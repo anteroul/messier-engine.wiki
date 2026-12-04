@@ -110,15 +110,16 @@ components, physics, 2D, sound, animation, scene switching and more.
 
 ## Example projects
 
-Each example is a complete project you can open in the editor (☰ → **Open Project…**).
+Each example is a complete project you can open in the editor (☰ → **Open Project…**) and lives in
+its own repository: clone it and open the folder.
 
 | Project | Shows |
 | --- | --- |
-| **Demo** | The project the editor opens first: a lit scene with sample models, plus a playable Arcade of small games (Gem Rush, Neon Run, Topple, Starfall) |
-| **Material Lab** | Every PBR material map side by side |
-| **Twilight Heist** | A stealth game built on shadows and blended materials: stay out of the lamps' light |
-| **Aquarium** | A reef whose creatures show skinning, morph targets, layers, state machines and clip events |
-| **Waterworks** | A physics platformer where each obstacle is a physics feature: triggers, joints, layers, water and CCD |
+| **[Demo (Messier Arcade)](https://github.com/anteroul/MessierArcade)** | The project the editor opens first: a lit scene with sample models, plus a playable Arcade of small games (Gem Rush, Neon Run, Topple, Starfall) |
+| **[Material Lab](https://github.com/anteroul/MaterialLab)** | Every PBR material map side by side |
+| **[Twilight Heist](https://github.com/anteroul/TwilightHeist)** | A stealth game built on shadows and blended materials: stay out of the lamps' light |
+| **[Aquarium](https://github.com/anteroul/Aquarium)** | A reef whose creatures show skinning, morph targets, layers, state machines and clip events |
+| **[Waterworks](https://github.com/anteroul/Waterworks)** | A physics platformer where each obstacle is a physics feature: triggers, joints, layers, water and CCD |
 
 ## Project status
 
