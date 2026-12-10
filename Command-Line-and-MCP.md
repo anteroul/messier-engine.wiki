@@ -79,7 +79,12 @@ Other clients take the same command in their configuration (`"command": "node"`,
   `remove_component`, `add_behaviour` / `update_behaviour` / `remove_behaviour`, `set_scene_settings` (sky, ambient,
   post-processing, gravity), `write_script` / `delete_script`, `create_scene`, `set_input_action` /
   `remove_input_action` (the project's input actions), `set_audio_bus` / `remove_audio_bus` (its mixer).
-- **Try:** `run_scene` (as `messier run`), `screenshot` (the image itself, when a GPU is available), `build_game`.
+- **Animate:** `create_animation_clip` (a new `.anim` clip, optionally on an object's animator, or an editable copy of a
+  model's clip), `set_animation_keys` / `remove_animation_keys` (keys of any property the Timeline animates: rotations in
+  Euler degrees; linear, step or cubic with tangents), `set_animation_clip` (labels, events, frame rate),
+  `add_animator_clip` / `remove_animator_clip`, and `get_animation_clip` (reads any clip, a model's too).
+- **Try:** `run_scene` (as `messier run`), `screenshot` (the image itself, when a GPU is available; `pose` shows an
+  animator at a time of one of its clips), `build_game`.
 
 Scene tools take a `scene` (its name; default the start scene) and save the scene file after each change, which an
 editor with the folder open picks up. A value of the wrong type or a field that doesn't exist is refused with what was
