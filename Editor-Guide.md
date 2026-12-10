@@ -30,6 +30,7 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
 | `Ctrl+/` / `Tab` | In the code editor: toggle comment / indent (`Shift+Tab` outdents) |
 | `G` / `H` | Toggle grid / light and camera helpers |
 | `C` | Look through the scene camera (Play turns this on) |
+| `2` | Switch between the 3D view and the 2D view, where the game's UI is shown and edited |
 | `F2` | Profiler overlay: frame-time graph, CPU time by phase, GPU time per render pass, renderer counters (works during Play) |
 | `T` | Timeline: preview, key and record the clips of the selected object's animator (drag the ruler to scrub, keys to move them, Ctrl+wheel to zoom, Del deletes keys, Ctrl+C / Ctrl+X / Ctrl+V copy, cut and paste keys at the playhead) |
 | `Esc` | Deselect |
@@ -133,9 +134,15 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   **☰ → Clear Save Data** forgets it, to try the game as a first-time player.
 - **Audio mixer:** **☰ → Audio Mixer…** sets up the project's buses: volume, mute, solo (while you listen) and a
   low-pass filter, heard at once in Play. An Audio Source picks its bus in the inspector.
+- **2D view:** screen-space UI (HUD text, buttons, sliders, sticks…) is drawn only in the 2D view (the **2D** button
+  or `2`), so it doesn't cover the world in the 3D view. The 2D view shows the game's screen through its camera with
+  the UI on top: click an element to select it, drag it to move it. The size menu next to the Assets and Timeline
+  tabs previews another screen shape (16:9, 4:3, phones in portrait), in the 2D view and in Play. Looking through
+  the camera (`C`) and Play show the UI too.
 - **UI:** **＋ Add → UI** adds a Button, Toggle, Slider, a Menu (buttons in a column under a Layout2D) or a Virtual
-  Stick, in screen space. Drag them in the viewport (a menu by any of its buttons); with nothing selected, *UI height*
-  sets the view height the UI is laid out for. In Play they take clicks, taps and the keyboard or gamepad focus.
+  Stick, in screen space, and switches to the 2D view. Drag them there (a menu by any of its buttons); with nothing
+  selected, *UI height* sets the view height the UI is laid out for. In Play they take clicks, taps and the keyboard
+  or gamepad focus.
 - **Particles:** **＋ Add → Particle System** (or **+ Add… → Particle System** on an object) makes an emitter that
   previews in the viewport while you tune it; ↻ in its inspector section starts it over. Its shape is drawn when it's
   selected, and its icon picks it. In Play it starts by itself (*Play on start*) or from a script.
@@ -200,7 +207,7 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   label in the viewport's top-left corner. In world space, sizes are meters and
   the shape faces the object's +Z. In screen space, the position is in pixels
   from the chosen *Anchor* (+Y up) and the editor shows a pixel outline instead
-  of the gizmo: click a HUD element to select it, then drag it to move it.
+  of the gizmo: in the 2D view, click a HUD element to select it, then drag it to move it.
   Colors are display colors (like CSS), not affected by lighting. Higher
   *Order* draws on top. The Gem Rush score at the top of the screen is a
   `Text2D` that its `ScoreHud` script rewrites.
