@@ -6,7 +6,7 @@ WebGPU does.
 
 ![The Messier editor](https://raw.githubusercontent.com/anteroul/messier-engine/main/docs/screenshot.png)
 
-Current version: **0.11** · [Changelog](https://github.com/anteroul/messier-engine/blob/main/CHANGELOG.md) ·
+Current version: **0.13** · [Changelog](https://github.com/anteroul/messier-engine/blob/main/CHANGELOG.md) ·
 [Roadmap](https://github.com/anteroul/messier-engine/blob/main/docs/ROADMAP.md) ·
 [Releases](https://github.com/anteroul/messier-engine/releases)
 
@@ -17,11 +17,15 @@ Current version: **0.11** · [Changelog](https://github.com/anteroul/messier-eng
 | I want to… | Go to |
 | --- | --- |
 | Run the editor | [Getting started](#getting-started) below |
-| Learn the editor's controls | [Using the editor](https://github.com/anteroul/messier-engine#using-the-editor) (README) |
-| Write gameplay scripts | [Scripting API](https://github.com/anteroul/messier-engine/blob/main/docs/scripting.md) |
-| Use the engine from my own code | [Using the engine in code](https://github.com/anteroul/messier-engine#using-the-engine-in-code) (README) |
+| Learn the editor's controls, projects, prefabs and builds | [Editor guide](Editor-Guide) |
+| Let an AI model edit my scene | [The assistant](Assistant) |
+| Write gameplay scripts | [Scripting basics](Scripting-Basics), then the [Scripting API](https://github.com/anteroul/messier-engine/blob/main/docs/scripting.md) |
+| Work from a terminal, CI or a coding agent | [The command line and the MCP server](Command-Line-and-MCP) |
+| Use the engine from my own code | [Using the engine in code](Engine-in-Code) |
+| Know what files and features are supported | [Formats and limitations](Formats-and-Limitations) |
+| Build from source or run the tests | [Development](Development) |
 | See what's planned | [Roadmap](https://github.com/anteroul/messier-engine/blob/main/docs/ROADMAP.md) |
-| Contribute to the engine | [AGENTS.md](https://github.com/anteroul/messier-engine/blob/main/AGENTS.md): architecture, invariants and workflows |
+| Contribute to the engine | [CONTRIBUTING.md](https://github.com/anteroul/messier-engine/blob/main/CONTRIBUTING.md), then [AGENTS.md](https://github.com/anteroul/messier-engine/blob/main/AGENTS.md): architecture, invariants and workflows |
 
 ## Getting started
 
@@ -35,7 +39,7 @@ npm install
 npm run dev        # then open http://localhost:5173
 ```
 
-On NixOS, `nix run` does the same with Node.js 22 from the flake.
+On NixOS, `nix run` does the same with Node.js 22 from the flake. [Development](Development) has the details.
 
 The first visit opens the **demo project**. Press **Play** (`P`) to run it and `Esc` to stop.
 
@@ -76,7 +80,16 @@ project in the browser and save it as a `.zip`.
 - A character controller, ray casts, CCD and water volumes
 
 **Audio**
-- Imported sound files or a built-in sound effect synthesizer, in 2D or positioned in 3D
+- Imported sound files (streamed for long music) or a built-in sound effect synthesizer, in 2D or positioned in 3D
+- A mixer with named buses: volume, mute, solo, low-pass filter and fades
+
+**Game systems**
+- Input actions over the keyboard, mouse, gamepads and multi-touch, rebindable per project
+- GPU particle systems, previewed live in the editor
+- Game UI: buttons, toggles, sliders and on-screen joysticks with mouse, touch, keyboard and gamepad focus
+- Navigation: baked navmeshes, pathfinding, steering agents and obstacles
+- Tweens, timers and save data for scripts
+- Asynchronous scene loading, preloading and streaming of big levels
 
 **Workflow**
 - Hierarchy, inspector, gizmos with snapping, undo/redo and a Play mode that restores the scene when you stop
@@ -85,6 +98,11 @@ project in the browser and save it as a `.zip`.
 - Prefabs with nested instances, variants and per-instance overrides
 - glTF 2.0 and OBJ import by drag and drop
 - **Build** downloads the game as a `.zip` holding one self-contained `index.html`, ready for itch.io or GitHub Pages
+
+**Tools for AI and automation**
+- An in-editor assistant (Claude, OpenAI, Gemini, OpenRouter or a local model) whose changes are undo steps
+- A `messier` command line: check, run headlessly, screenshot and build projects
+- An MCP server for coding agents such as Claude Code, which works live in an open editor
 
 ## A first script
 
@@ -115,17 +133,19 @@ its own repository: clone it and open the folder.
 
 | Project | Shows |
 | --- | --- |
-| **[Demo (Messier Arcade)](https://github.com/anteroul/MessierArcade)** | The project the editor opens first: a lit scene with sample models, plus a playable Arcade of small games (Gem Rush, Neon Run, Topple, Starfall) |
+| **[Demo (Messier Arcade)](https://github.com/anteroul/messier-arcade)** | The project the editor opens first: a lit scene with sample models, plus a playable Arcade of small games (Gem Rush, Neon Run, Topple, Starfall) |
 | **[Material Lab](https://github.com/anteroul/MaterialLab)** | Every PBR material map side by side |
 | **[Twilight Heist](https://github.com/anteroul/TwilightHeist)** | A stealth game built on shadows and blended materials: stay out of the lamps' light |
 | **[Aquarium](https://github.com/anteroul/Aquarium)** | A reef whose creatures show skinning, morph targets, layers, state machines and clip events |
 | **[Waterworks](https://github.com/anteroul/Waterworks)** | A physics platformer where each obstacle is a physics feature: triggers, joints, layers, water and CCD |
+| **[Outpost](https://github.com/anteroul/Outpost)** | A first-person shooter built from an imported model kit and prefabs |
 
 ## Project status
 
 Messier is under active development and still at 0.x, so saved files and the scripting API can change between minor
-versions; the editor upgrades older scene files when it opens them. Foundations, render quality and animation are
-done, physics is wrapping up, and game systems (gamepad and touch input, particles, game UI, navmesh) are next. See
+versions; the editor upgrades older scene files when it opens them. Foundations, render quality, animation, physics
+and game systems (input, particles, game UI, audio mixing, scene streaming, navigation) are done; scale (clustered
+lighting, LOD, terrain) is next. See
 the [Roadmap](https://github.com/anteroul/messier-engine/blob/main/docs/ROADMAP.md) for the full plan.
 
 ## Help and feedback

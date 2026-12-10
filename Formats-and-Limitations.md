@@ -1,0 +1,50 @@
+# Supported formats and limitations
+
+- **glTF 2.0:** node hierarchy, TRS or matrix transforms, triangle primitives,
+  indexed and non-indexed geometry, normalized/sparse accessors,
+  metallic-roughness factors, base color, normal, metallic-roughness, occlusion and
+  emissive textures (first UV set), emissive (plus
+  `KHR_materials_emissive_strength`), alpha mask, double-sided,
+  `KHR_materials_unlit`, `KHR_lights_punctual`, cameras, skins (four joints per
+  vertex), morph targets (position and normal offsets, `extras.targetNames`) and
+  animations of translation, rotation, scale and morph weights. **Not supported:**
+  morphed tangents and UVs, stored tangents (normal maps derive them per pixel),
+  a second UV set, texture transforms, Draco/meshopt/Basis compression (the loader reports a
+  clear error).
+- **OBJ/MTL:** `v/vt/vn/f` (polygons are fan-triangulated, negative indices
+  allowed), `o`/`g`/`usemtl` groups, `Kd`, `Ke`, `Ns`, `d`/`Tr`, `Pm`/`Pr`,
+  `map_Kd`, `map_Ke` and normal maps (`norm`, or `map_Bump`/`bump` as Blender writes
+  them, with `-bm` as the scale).
+- **Rendering:** blended materials are sorted per object, not per triangle, so
+  intersecting or self-overlapping transparent meshes can draw in the wrong
+  order, and they cast no shadows. Shadows from one directional light, and from
+  at most twelve spot lights or two point lights at a time. Image-based lighting
+  comes from the sky only: reflections don't show other objects, and a flat
+  *color* sky lights with a simple gradient instead.
+- **2D:** text uses the browser's fonts through an `OffscreenCanvas`, without
+  kerning or right-to-left shaping. 2D shapes aren't lit, don't cast shadows
+  and don't collide. Text outlines reach about 0.15 × the font size.
+- **Physics:** one collider per body (no compound colliders), and a moving
+  body's mesh collider is its convex hull. Only objects with a rigid body collide; use a static body for
+  scenery. Water volumes are level boxes, and bodies float as eight parts of
+  their collider's box (a sphere or a hull floats roughly). A slider joint's two bodies must
+  start turned the same way. Rapier's WebAssembly adds about 4.5 MB (1.8 MB
+  gzipped) to the editor and to every built game.
+- **Skies:** panoramas are 8-bit images (no `.hdr`/`.exr`), so *Brightness*
+  stands in for real sky radiance. Nothing occludes the sky light, so it
+  reaches inside closed rooms too.
+- **Audio:** no reverb or doppler; the only effect is a bus's low-pass filter.
+  Sound files are decoded whole into memory unless they stream (**Stream**). A
+  streamed sound may start a moment late while it buffers, can't be played
+  faster than 16× or slower than 1/16×, and its length is 0 until the browser
+  has read the file's header. Up to 32 sounds play at once; another
+  one-shot replaces the oldest. Sound is silent until the first click or key
+  press on the page, as browsers require.
+- **Scripts:** the Scripts tab has no type checking or autocompletion (open the
+  project folder in an editor such as VS Code for that, or run `messier check`).
+  Scripts run on the main thread, so an infinite loop freezes the page. Scripts
+  import only from `'messier'` and from each other (`'./Name'`): no npm packages.
+  Two scripts can't import values from each other (a cycle); one side can only
+  import types (`import type`). An imported `let` that the exporting script
+  reassigns later keeps the value it had when the importer compiled.
+- **Editor:** material and light edits aren't part of undo.
