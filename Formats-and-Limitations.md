@@ -47,5 +47,4 @@
   Two scripts can't import values from each other (a cycle); one side can only
   import types (`import type`). An imported `let` that the exporting script
   reassigns later keeps the value it had when the importer compiled.
-- **Editor:** inspector edits of components other than the transform, material and light (cameras, physics, 2D, audio,
-  particles…) aren't part of undo yet.
+- **Editor:** renaming the project or a scene isn't part of undo.
