@@ -139,6 +139,7 @@ its own repository: clone it and open the folder.
 | **[Aquarium](https://github.com/anteroul/Aquarium)** | A reef whose creatures show skinning, morph targets, layers, state machines and clip events |
 | **[Waterworks](https://github.com/anteroul/Waterworks)** | A physics platformer where each obstacle is a physics feature: triggers, joints, layers, water and CCD |
 | **[Outpost](https://github.com/anteroul/Outpost)** | A first-person shooter built from an imported model kit and prefabs |
+| **[Redline Rivals](https://github.com/anteroul/RedlineRivals)** | A street racing career game: arcade car handling, AI rivals, an autoshop with upgrades and tuning, game UI and a streamed soundtrack |
 
 ## Project status
 
