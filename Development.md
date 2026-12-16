@@ -129,7 +129,7 @@ src/engine/             The engine (no DOM dependencies except the canvas)
   mesh.ts material.ts light.ts primitives.ts
   physics.ts            RigidBody component, colliders, the Rapier world each scene keeps in sync
   overlay.ts            Immediate-mode helper geometry (gizmos, icons, boxes)
-  shapes2d.ts           Shape2D / Text2D components (world or screen space)
+  shapes2d.ts           Shape2D / Image2D / Text2D components (world or screen space)
   gameUI.ts             UI widgets (Button, Toggle, Slider, VirtualStick), Layout2D, and the ui system: pointers, touches, focus
   sceneManager.ts       Loading scenes of the build: switching, progress, preloading, additive loads; streaming.ts: SceneStreamer
   navmesh.ts            Navmesh baking (voxels, filters, erosion, rectangles) and queries (A*, funnel, raycasts, moves)
@@ -137,6 +137,7 @@ src/engine/             The engine (no DOM dependencies except the canvas)
   particles.ts          ParticleSystem component: emission (rate, bursts, cycles) and updateParticles(); the GPU half is
                         particleRenderer.ts (ring buffers, the simulation pass, drawing after transparent meshes)
   draw2d.ts             2D tessellation (fill, stroke, ear clipping, glyph quads) and the draw2d immediate API
+  layers2D.ts           The project's 2D layers and the 2D drawing order (layer, order, hierarchy)
   font.ts               SDF glyph atlas (rasterize, distance transform, shelf packing) and text layout
   raycast.ts            Ray/AABB/triangle/sphere tests, scene picking, world bounds
   math.ts               vec3 / quat / mat4 (column-major), color helpers
@@ -158,6 +159,7 @@ src/editor/             Editor UI (plain DOM, no framework)
   build.ts              Build Settings dialog (the exported page is src/gamePage.ts, the .zip writer src/zip.ts)
   inputDialog.ts        ☰ → Input…: the project's input actions, bound by pressing a control or picking one
   mixerDialog.ts        ☰ → Audio Mixer…: the project's buses
+  layersDialog.ts       ☰ → 2D Layers…: the project's 2D layers
   assistant/            The assistant: panel, provider clients (anthropic, openai, gemini; llm.ts), sign-in (accounts.ts),
                         the conversation loop (agent.ts), the tools on the editor's scene (editorHost.ts)
   scriptsView.ts        Scripts tab: script list, problems, usages, reference

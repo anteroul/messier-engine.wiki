@@ -134,6 +134,10 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   **☰ → Clear Save Data** forgets it, to try the game as a first-time player.
 - **Audio mixer:** **☰ → Audio Mixer…** sets up the project's buses: volume, mute, solo (while you listen) and a
   low-pass filter, heard at once in Play. An Audio Source picks its bus in the inspector.
+- **2D layers:** **☰ → 2D Layers…** lists the project's 2D layers, bottom to top (`Background`, `Default`,
+  `Foreground` and `UI` to start): add, rename, delete or reorder them with ▲/▼. A 2D shape, image, text or widget
+  picks its **Layer** in the inspector and draws over every lower layer, then by **Order**, then children over their
+  parents. They're saved in `project.json`.
 - **2D view:** screen-space UI (HUD text, buttons, sliders, sticks…) is drawn only in the 2D view (the **2D** button
   or `2`), so it doesn't cover the world in the 3D view. The 2D view shows the game's screen through its camera with
   the UI on top: click an element to select it, drag it to move it. The size menu next to the Assets and Timeline
@@ -202,9 +206,12 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   the camera while editing. While you look through a scene camera, the
   viewport doesn't orbit or select. Stop restores camera settings that
   scripts changed.
-- **2D shapes and text:** **＋ Add → 2D** creates a rectangle, ellipse,
-  polygon or text standing in front of the view, or a *Screen Text (HUD)*
-  label in the viewport's top-left corner. In world space, sizes are meters and
+- **2D shapes, images and text:** **＋ Add → 2D** creates a rectangle, ellipse,
+  polygon, image or text standing in front of the view, a *Screen Image (HUD)*
+  in the middle of the screen, or a *Screen Text (HUD)* label in the viewport's
+  top-left corner. An image's **Load…** imports a PNG, JPEG or WebP as a project
+  asset; *Keep aspect* fits it in the width and height without stretching it, and
+  *Region* shows part of it (a sprite sheet frame). In world space, sizes are meters and
   the shape faces the object's +Z. In screen space, the position is in pixels
   from the chosen *Anchor* (+Y up) and the editor shows a pixel outline instead
   of the gizmo: in the 2D view, click a HUD element to select it, then drag it to move it.
