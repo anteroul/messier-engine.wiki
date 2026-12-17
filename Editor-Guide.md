@@ -137,16 +137,23 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
 - **2D layers:** **☰ → 2D Layers…** lists the project's 2D layers, bottom to top (`Background`, `Default`,
   `Foreground` and `UI` to start): add, rename, delete or reorder them with ▲/▼. A 2D shape, image, text or widget
   picks its **Layer** in the inspector and draws over every lower layer, then by **Order**, then children over their
-  parents. They're saved in `project.json`.
+  parents. They're saved in `project.json`. Renaming a layer renames it in the objects of every scene too (prefab
+  assets keep the old name).
 - **2D view:** screen-space UI (HUD text, buttons, sliders, sticks…) is drawn only in the 2D view (the **2D** button
   or `2`), so it doesn't cover the world in the 3D view. The 2D view shows the game's screen through its camera with
   the UI on top: click an element to select it, drag it to move it. The size menu next to the Assets and Timeline
   tabs previews another screen shape (16:9, 4:3, phones in portrait), in the 2D view and in Play. Looking through
   the camera (`C`) and Play show the UI too.
-- **UI:** **＋ Add → UI** adds a Button, Toggle, Slider, a Menu (buttons in a column under a Layout2D) or a Virtual
-  Stick, in screen space, and switches to the 2D view. Drag them there (a menu by any of its buttons); with nothing
-  selected, *UI height* sets the view height the UI is laid out for. In Play they take clicks, taps and the keyboard
-  or gamepad focus.
+- **UI:** **＋ Add → UI** adds a Button, Toggle, Slider, Progress Bar, Text Field, Dropdown, a Menu (buttons in a
+  column under a Layout2D), a Scroll Area or a Virtual Stick, in screen space, and switches to the 2D view. Drag them
+  there (a menu by any of its buttons); with nothing selected, *UI height* sets the view height the UI is laid out for.
+  In Play they take clicks, taps and the keyboard or gamepad focus; a clicked Text Field takes typing (Esc lets go of
+  it, a second Esc stops Play), and an open Dropdown's list draws over everything. A widget's *Image* rows (▾ picks
+  one of the project's images, **Load…** imports one) draw it with images instead of its shapes, nine-sliced by
+  *Image border*; picking its first image turns its color white so the image shows as it is.
+- **Masks and scroll areas:** a *Mask 2D* cuts the 2D of its object and everything under it to its width and height.
+  *Scroll Area* is a panel with a mask and a *Content* object of lines under it: move *Content* (drag a line in the 2D
+  view, or from a script) to scroll. Clicks in Play skip what a mask hides.
 - **Particles:** **＋ Add → Particle System** (or **+ Add… → Particle System** on an object) makes an emitter that
   previews in the viewport while you tune it; ↻ in its inspector section starts it over. Its shape is drawn when it's
   selected, and its icon picks it. In Play it starts by itself (*Play on start*) or from a script.
@@ -210,8 +217,10 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   polygon, image or text standing in front of the view, a *Screen Image (HUD)*
   in the middle of the screen, or a *Screen Text (HUD)* label in the viewport's
   top-left corner. An image's **Load…** imports a PNG, JPEG or WebP as a project
-  asset; *Keep aspect* fits it in the width and height without stretching it, and
-  *Region* shows part of it (a sprite sheet frame). In world space, sizes are meters and
+  asset (▾ picks one already in the project); *Keep aspect* fits it in the width and height without stretching it,
+  *Region* shows part of it (a sprite sheet frame), *Border* nine-slices it (corners in image pixels keep their size
+  while the edges and middle stretch, for frames and panels; *Border scale* sizes them in world space), *Flip X* / *Flip
+  Y* mirror it and *Fill* shows part of it from a side, for bars. In world space, sizes are meters and
   the shape faces the object's +Z. In screen space, the position is in pixels
   from the chosen *Anchor* (+Y up) and the editor shows a pixel outline instead
   of the gizmo: in the 2D view, click a HUD element to select it, then drag it to move it.

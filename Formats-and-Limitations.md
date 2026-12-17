@@ -23,7 +23,9 @@
   *color* sky lights with a simple gradient instead.
 - **2D:** text uses the browser's fonts through an `OffscreenCanvas`, without
   kerning or right-to-left shaping. 2D shapes aren't lit, don't cast shadows
-  and don't collide. Text outlines reach about 0.15 × the font size.
+  and don't collide. Text outlines reach about 0.15 × the font size. Masks are rectangles. A text field is one line,
+  without selecting text with the mouse or Shift, and a dropdown shows all its options at once (no scrolling list).
+  Typing on a touch screen goes through the browser's on-screen keyboard, which the automated tests don't cover.
 - **Physics:** one collider per body (no compound colliders), and a moving
   body's mesh collider is its convex hull. Only objects with a rigid body collide; use a static body for
   scenery. Water volumes are level boxes, and bodies float as eight parts of

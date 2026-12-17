@@ -130,7 +130,8 @@ src/engine/             The engine (no DOM dependencies except the canvas)
   physics.ts            RigidBody component, colliders, the Rapier world each scene keeps in sync
   overlay.ts            Immediate-mode helper geometry (gizmos, icons, boxes)
   shapes2d.ts           Shape2D / Image2D / Text2D components (world or screen space)
-  gameUI.ts             UI widgets (Button, Toggle, Slider, VirtualStick), Layout2D, and the ui system: pointers, touches, focus
+  gameUI.ts             UI widgets (Button, Toggle, Slider, ProgressBar, TextField, Dropdown, VirtualStick), Layout2D, and the
+                        ui system: pointers, touches, focus, typing, popups
   sceneManager.ts       Loading scenes of the build: switching, progress, preloading, additive loads; streaming.ts: SceneStreamer
   navmesh.ts            Navmesh baking (voxels, filters, erosion, rectangles) and queries (A*, funnel, raycasts, moves)
   navigation.ts         NavMeshSurface, NavMeshAgent (steering, avoidance), NavMeshObstacle, scene.navigation
@@ -138,6 +139,7 @@ src/engine/             The engine (no DOM dependencies except the canvas)
                         particleRenderer.ts (ring buffers, the simulation pass, drawing after transparent meshes)
   draw2d.ts             2D tessellation (fill, stroke, ear clipping, glyph quads) and the draw2d immediate API
   layers2D.ts           The project's 2D layers and the 2D drawing order (layer, order, hierarchy)
+  mask2d.ts             Mask2D and the clip planes over each 2D renderer (Clip2D)
   font.ts               SDF glyph atlas (rasterize, distance transform, shelf packing) and text layout
   raycast.ts            Ray/AABB/triangle/sphere tests, scene picking, world bounds
   math.ts               vec3 / quat / mat4 (column-major), color helpers

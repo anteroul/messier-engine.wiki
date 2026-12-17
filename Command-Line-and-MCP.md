@@ -75,7 +75,7 @@ Other clients take the same command in their configuration (`"command": "node"`,
 - **Change:** `create_object`, `place_asset` (models, prefabs, sounds), `duplicate_objects`, `delete_objects`,
   `update_object` (rename, show/hide, reparent), `set_transform`, `set_mesh`, a `set_…` tool per component (material,
   light, camera, rigid body, joint, character controller, water volume, particle system, 2D shape, 2D image, 2D text, button,
-  toggle, slider, virtual stick, layout 2D, scene streamer, audio source, animator, NavMesh surface, agent and obstacle),
+  toggle, slider, progress bar, text field, dropdown, virtual stick, layout 2D, mask 2D, scene streamer, audio source, animator, NavMesh surface, agent and obstacle),
   `remove_component`, `add_behaviour` / `update_behaviour` / `remove_behaviour`, `set_scene_settings` (sky, ambient,
   post-processing, gravity), `write_script` / `delete_script`, `create_scene`, `set_input_action` /
   `remove_input_action` (the project's input actions), `set_audio_bus` / `remove_audio_bus` (its mixer), `set_2d_layers` (its 2D layers).
