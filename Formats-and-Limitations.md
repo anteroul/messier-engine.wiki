@@ -15,7 +15,8 @@
   allowed), `o`/`g`/`usemtl` groups, `Kd`, `Ke`, `Ns`, `d`/`Tr`, `Pm`/`Pr`,
   `map_Kd`, `map_Ke` and normal maps (`norm`, or `map_Bump`/`bump` as Blender writes
   them, with `-bm` as the scale).
-- **Rendering:** blended materials are sorted per object, not per triangle, so
+- **Rendering:** up to 128 lights in view at a time: past that, the nearest and strongest ones (every directional light
+  counts), and every lit pixel works through all of them, so many lights cost frame time. Blended materials are sorted per object, not per triangle, so
   intersecting or self-overlapping transparent meshes can draw in the wrong
   order, and they cast no shadows. Shadows from one directional light, and from
   at most twelve spot lights or two point lights at a time. Image-based lighting

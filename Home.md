@@ -62,7 +62,7 @@ project in the browser and save it as a `.zip`.
 **Rendering**
 - Forward PBR (metallic-roughness GGX) with the full glTF texture set, HDR, ACES tone mapping and bloom
 - 4× MSAA or temporal antialiasing (TAA)
-- Up to 128 dynamic lights; cascaded sun shadows plus point and spot light shadows
+- Up to 128 dynamic lights in view (the most relevant ones past that); cascaded sun shadows plus point and spot light shadows
 - Gradient or panorama skies that light the scene through prefiltered image-based lighting
 - Alpha-blended and additive transparency, sorted back to front
 - 2D shapes and SDF text, in the world or as a screen-space HUD
