@@ -69,6 +69,10 @@ unit tests that need only Node, and smoke tests that exercise the real GPU:
   (inspector edits, dragging and picking a HUD label), and the
   Scripts tab (creating, editing, error markers, undo, running and deleting
   scripts). It also fails on any console error.
+- **`bench`** (not part of `npm test`) builds the Lanternfall example's game, plays its Benchmark scene in headless
+  Chromium at 1920 × 1080 on this machine's GPU (frame rate limit and vsync off) and prints the result with a row for
+  `examples/Lanternfall/BENCHMARK.md`: `npm run bench -- [folder] [--size WxH] [--json out.json]`. Add a row before
+  and after renderer work that should change performance.
 
 ```sh
 nix develop .#tests          # provides Chromium + the Vulkan loader for Dawn
@@ -171,7 +175,7 @@ src/editor/             Editor UI (plain DOM, no framework)
   onionSkin.ts          Timeline ghosts: outlines of the poses around the playhead
   hierarchy.ts inspector.ts ui.ts history.ts orbitControls.ts editor.css
 public/oauth-callback.html  Where OpenRouter's sign-in returns to; it hands the code to the editor's window
-public/models/          Sample assets (lantern.glb, icosahedron.obj/.mtl, material-lab.glb, tentacle.glb, blob.glb, outpost.glb)
+public/models/          Sample assets (lantern.glb, icosahedron.obj/.mtl, material-lab.glb, tentacle.glb, blob.glb, outpost.glb, lanternfall.glb)
 src/materialLab/        The Material Lab example project's scenes and scripts
 examples/Demo/          The demo project as a project folder, its own git repository (npm run generate:demo; ignored)
 examples/MaterialLab/   The Material Lab project folder, its own git repository (npm run generate:materials; ignored)
@@ -188,6 +192,8 @@ src/cli/                The `messier` command line's engine-side logic: check, s
                         run (headless plays), screenshot (+ png.ts), build, newProject; scripts/messier.mjs runs it
 src/outpost/           The Outpost example project (a first-person shooter built from an imported kit and prefabs)
 examples/Outpost/       The Outpost project folder, its own git repository (npm run generate:outpost; ignored)
+src/lanternfall/        The Lanternfall example project (a night valley past the renderer's limits; the Phase 5 benchmark)
+examples/Lanternfall/   The Lanternfall project folder, its own git repository (npm run generate:lanternfall; ignored)
 CHANGELOG.md            Changes per version; npm run release -- <patch|minor|major> cuts a version
 scripts/                messier.mjs (the `messier` command line), messier-types.mjs + types-plugin.mjs (messier.d.ts for project folders),
                         generate-sample-glb.mjs (regenerates lantern.glb), generate-material-glb.mjs
