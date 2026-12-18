@@ -40,6 +40,8 @@
 - **Skies:** panoramas are 8-bit images (no `.hdr`/`.exr`), so *Brightness*
   stands in for real sky radiance. Nothing occludes the sky light, so it
   reaches inside closed rooms too.
+- **Fog:** exponential fog with an optional height falloff, the same color everywhere: no light shafts or fog lit
+  by lamps, and a flat-color background isn't fogged.
 - **Audio:** no reverb or doppler; the only effect is a bus's low-pass filter.
   Sound files are decoded whole into memory unless they stream (**Stream**). A
   streamed sound may start a moment late while it buffers, can't be played

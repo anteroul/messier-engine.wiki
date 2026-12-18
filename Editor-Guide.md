@@ -189,6 +189,12 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   highlights and fine textures, slightly softer) and sets *Bloom* (0 is off), its
   *Threshold* (how bright light must be to glow) and *Scatter* (how far it spreads).
   The demo's glowing orb uses bloom.
+- **Fog:** the scene's *Fog* section fades surfaces into its *Color* with distance. *Density* is how thick it is
+  (0 turns it off; about 0.002 for haze over a valley, 0.02 for thick fog), *Start* how far from the camera it begins,
+  *Height falloff* how fast it thins above *Height* (0: the same everywhere; around 0.01 to 0.05 keeps it lying in
+  low ground), and *Sky* how much of it covers a gradient or image sky. Meshes, terrain, foliage, particles and the
+  sky all fade by their own distance. A flat *color* background isn't fogged, so give it the fog's color or use a
+  gradient sky. Lanternfall's valley has night mist.
 - **Sky:** the *Sky* section picks a flat *color* (with the ambient light
   color), a *gradient* (top, horizon and ground colors and a sun that sits
   opposite the shadow-casting directional light), or an *image*: an

@@ -77,7 +77,7 @@ Other clients take the same command in their configuration (`"command": "node"`,
   light, camera, rigid body, joint, character controller, water volume, foliage, terrain, particle system, 2D shape, 2D image, 2D text, button,
   toggle, slider, progress bar, text field, dropdown, virtual stick, layout 2D, mask 2D, scene streamer, audio source, animator, NavMesh surface, agent and obstacle),
   `remove_component`, `add_behaviour` / `update_behaviour` / `remove_behaviour`, `set_scene_settings` (sky, ambient,
-  post-processing, gravity), `write_script` / `delete_script`, `create_scene`, `set_input_action` /
+  post-processing, fog, gravity), `write_script` / `delete_script`, `create_scene`, `set_input_action` /
   `remove_input_action` (the project's input actions), `set_audio_bus` / `remove_audio_bus` (its mixer), `set_2d_layers` (its 2D layers).
 - **Animate:** `create_animation_clip` (a new `.anim` clip, optionally on an object's animator, or an editable copy of a
   model's clip), `set_animation_keys` / `remove_animation_keys` (keys of any property the Timeline animates: rotations in
