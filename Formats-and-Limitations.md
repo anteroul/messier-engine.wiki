@@ -37,9 +37,9 @@
   their collider's box (a sphere or a hull floats roughly). A slider joint's two bodies must
   start turned the same way. Rapier's WebAssembly adds about 4.5 MB (1.8 MB
   gzipped) to the editor and to every built game.
-- **Skies:** panoramas are 8-bit images (no `.hdr`/`.exr`), so *Brightness*
-  stands in for real sky radiance. Nothing occludes the sky light, so it
-  reaches inside closed rooms too.
+- **Skies:** panoramas are PNG, JPEG or WebP (8-bit, so *Brightness* stands in for real sky radiance) or Radiance
+  `.hdr` (full brightness; top-down files with the usual run-length encoding, not `.exr`). Nothing occludes the sky
+  light, so it reaches inside closed rooms too.
 - **Fog:** exponential fog with an optional height falloff, the same color everywhere: no light shafts or fog lit
   by lamps, and a flat-color background isn't fogged.
 - **Audio:** no reverb or doppler; the only effect is a bus's low-pass filter.

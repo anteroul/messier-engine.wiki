@@ -199,8 +199,9 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   color), a *gradient* (top, horizon and ground colors and a sun that sits
   opposite the shadow-casting directional light), or an *image*: an
   equirectangular (2:1) panorama. Load one with **Load…** or drop a `.png`,
-  `.jpg` or `.webp` on its own onto the viewport. Gradient and image skies light
-  the scene too; *Sky light ×* sets how strongly. Topple uses a gradient sky.
+  `.jpg`, `.webp` or `.hdr` on its own onto the viewport. A `.hdr` (Radiance) panorama keeps its full brightness, so
+  a sun or moon in it glows and lights the scene as bright as it is. Gradient and image skies light
+  the scene too; *Sky light ×* sets how strongly. Topple uses a gradient sky; Lanternfall's night is an `.hdr`.
 - **Importing:** click **Import** or drop files onto the viewport. For
   multi-file assets, select or drop the `.gltf`/`.obj` *together with* its
   `.bin`, `.mtl` and texture files. Very large or very small models are rescaled
