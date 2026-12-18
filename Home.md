@@ -86,6 +86,7 @@ project in the browser and save it as a `.zip`.
 **Game systems**
 - Input actions over the keyboard, mouse, gamepads and multi-touch, rebindable per project
 - GPU particle systems, previewed live in the editor
+- Foliage: tens of thousands of grass tufts or stones scattered over the ground, culled and drawn on the GPU
 - Game UI: buttons, toggles, sliders and on-screen joysticks with mouse, touch, keyboard and gamepad focus
 - Navigation: baked navmeshes, pathfinding, steering agents and obstacles
 - Tweens, timers and save data for scripts

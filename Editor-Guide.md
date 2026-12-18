@@ -157,6 +157,13 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
 - **Particles:** **＋ Add → Particle System** (or **+ Add… → Particle System** on an object) makes an emitter that
   previews in the viewport while you tune it; ↻ in its inspector section starts it over. Its shape is drawn when it's
   selected, and its icon picks it. In Play it starts by itself (*Play on start*) or from a script.
+- **Foliage:** **+ Add… → Foliage** on an object (the ground, say) scatters copies of a *Source* object's mesh and
+  material over the meshes of that object and everything under it. Make the source a child, hide it (*Visible* off),
+  and pick it in *Source*; the mesh's origin sits on the surface. *Density* is copies per square meter; *Max slope °*
+  and *Min*/*Max height* keep them off steep or wrong ground, *Lean* tilts them with the surface, and past *Fade start*
+  they thin out until none are left at *Fade end*. The same settings always scatter the same copies (change *Seed* for
+  others). They're drawn and culled on the GPU, so tens of thousands are cheap, but they aren't objects: they can't be
+  selected or moved one by one.
 - **Environment:** with nothing selected, the inspector edits the sky,
   exposure, how far the sun's shadows reach (*Shadows to*) and in how many
   *Cascades*, and the grid.
