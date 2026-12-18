@@ -87,6 +87,7 @@ project in the browser and save it as a `.zip`.
 - Input actions over the keyboard, mouse, gamepads and multi-touch, rebindable per project
 - GPU particle systems, previewed live in the editor
 - Foliage: tens of thousands of grass tufts or stones scattered over the ground, culled and drawn on the GPU
+- Terrain: a heightfield ground drawn in chunks that get coarser with distance, with a collider, ray casts and navmesh support
 - Game UI: buttons, toggles, sliders and on-screen joysticks with mouse, touch, keyboard and gamepad focus
 - Navigation: baked navmeshes, pathfinding, steering agents and obstacles
 - Tweens, timers and save data for scripts

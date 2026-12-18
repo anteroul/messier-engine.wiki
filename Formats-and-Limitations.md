@@ -28,6 +28,9 @@
   and don't collide. Text outlines reach about 0.15 × the font size. Masks are rectangles. A text field is one line,
   without selecting text with the mouse or Shift, and a dropdown shows all its options at once (no scrolling list).
   Typing on a touch screen goes through the browser's on-screen keyboard, which the automated tests don't cover.
+- **Terrain:** heights are a square grid of 32 to 2,048 cells along a side, in a `.terrain` asset (one per terrain;
+  binary, so they don't diff); a terrain is square and has one material for now. Its collider is a Rapier heightfield
+  under a static Rigid Body with the *terrain* shape.
 - **Physics:** one collider per body (no compound colliders), and a moving
   body's mesh collider is its convex hull. Only objects with a rigid body collide; use a static body for
   scenery. Water volumes are level boxes, and bodies float as eight parts of

@@ -157,6 +157,10 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
 - **Particles:** **＋ Add → Particle System** (or **+ Add… → Particle System** on an object) makes an emitter that
   previews in the viewport while you tune it; ↻ in its inspector section starts it over. Its shape is drawn when it's
   selected, and its icon picks it. In Play it starts by itself (*Play on start*) or from a script.
+- **Terrain:** **＋ Add → Terrain** makes a flat terrain 64 m across, its heights a new `.terrain` asset in the Assets
+  panel. Its *Terrain* section sets its *Size* and *Texture scale* (meters per repeat of the material's textures); the
+  object's *Material* section colors it. It comes with a static *Rigid Body* of the *terrain* shape, so things stand on
+  it; navmesh bakes walk it, and Foliage on it grows over it. Far away it's drawn with fewer triangles.
 - **Foliage:** **+ Add… → Foliage** on an object (the ground, say) scatters copies of a *Source* object's mesh and
   material over the meshes of that object and everything under it. Make the source a child, hide it (*Visible* off),
   and pick it in *Source*; the mesh's origin sits on the surface. *Density* is copies per square meter; *Max slope °*
