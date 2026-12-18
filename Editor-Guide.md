@@ -164,6 +164,11 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   they thin out until none are left at *Fade end*. The same settings always scatter the same copies (change *Seed* for
   others). They're drawn and culled on the GPU, so tens of thousands are cheap, but they aren't objects: they can't be
   selected or moved one by one.
+  **🖌 Paint** in its section paints where they grow: drag over the surface in the viewport (the circle is the brush;
+  *Brush size*, *Strength*, *Erase* to paint them out). Each stroke is one undo step, **Clear** grows them everywhere
+  again, Esc stops painting. *Wind* sways them (meters at 1 m above the mesh's origin; *Wind speed*, *Wind toward °*),
+  *LOD source* names a simpler object drawn instead past *LOD distance*, and *Cast shadows* includes point and spot
+  lights. The profiler panel (`F2`) shows how many copies were drawn.
 - **Environment:** with nothing selected, the inspector edits the sky,
   exposure, how far the sun's shadows reach (*Shadows to*) and in how many
   *Cascades*, and the grid.
