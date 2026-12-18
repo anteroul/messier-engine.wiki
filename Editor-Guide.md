@@ -161,6 +161,10 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   panel. Its *Terrain* section sets its *Size* and *Texture scale* (meters per repeat of the material's textures); the
   object's *Material* section colors it. It comes with a static *Rigid Body* of the *terrain* shape, so things stand on
   it; navmesh bakes walk it, and Foliage on it grows over it. Far away it's drawn with fewer triangles.
+  Its *Sculpt* buttons shape it: pick **Raise**, **Lower**, **Smooth** or **Flatten** (to the height where a stroke
+  starts) and drag over the terrain in the viewport; *Brush size* and *Strength* set the brush (the circle shows it).
+  Each stroke is one undo step and is saved into the `.terrain` asset; click the active tool again or press Esc to
+  stop. Alt still orbits and Shift pans.
 - **Foliage:** **+ Add… → Foliage** on an object (the ground, say) scatters copies of a *Source* object's mesh and
   material over the meshes of that object and everything under it. Make the source a child, hide it (*Visible* off),
   and pick it in *Source*; the mesh's origin sits on the surface. *Density* is copies per square meter; *Max slope °*
