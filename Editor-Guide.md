@@ -165,6 +165,10 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   starts) and drag over the terrain in the viewport; *Brush size* and *Strength* set the brush (the circle shows it).
   Each stroke is one undo step and is saved into the `.terrain` asset; click the active tool again or press Esc to
   stop. Alt still orbits and Shift pans.
+  **＋ Layer** adds splat layers (up to four): ground materials that blend where you paint them. The first starts as the
+  object's material (which colors the whole terrain until there are layers). Each has a color, a *Texture* (**Load…**),
+  a *Tile* (meters per repeat) and a *Roughness*; 🖌 paints it over the terrain with the brush (*Brush size*,
+  *Strength*), each stroke one undo step, saved into the `.terrain` asset.
 - **Foliage:** **+ Add… → Foliage** on an object (the ground, say) scatters copies of a *Source* object's mesh and
   material over the meshes of that object and everything under it. Make the source a child, hide it (*Visible* off),
   and pick it in *Source*; the mesh's origin sits on the surface. *Density* is copies per square meter; *Max slope °*
