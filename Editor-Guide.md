@@ -128,8 +128,10 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   can't see. **Compress textures** turns the project's PNG and JPEG textures, those inside `.glb` models included, into
   KTX2 in the game: four times less GPU memory, each encoded for its use (base colors small; emissive, normal and other
   data maps sharper, data kept linear; the sky sharper). UI images stay as they are, and an image's or model's
-  **Compress in builds** (right-click it in the Assets panel) opts it out. It makes builds slower, and the game carries
-  the KTX2 transcoder (about 1 MB), so downloads only get smaller when the textures are large. The project
+  **Compress in builds** (right-click it in the Assets panel) opts it out. *When smaller* only keeps what makes the game
+  smaller: an image whose KTX2 would be bigger stays as it is, and if all the savings together don't repay the KTX2
+  transcoder the game would carry (about 1.1 MB), nothing is compressed (the status says so). *Always* keeps every
+  texture compressed, for the GPU memory, whatever the download. It makes builds slower. The project
   inside the page is compressed either way. The settings and the game title are saved with the project.
 - **Input actions:** **☰ → Input…** lists the actions scripts read by name (`input.pressed('jump')`,
   `input.vector('move')`): the built-in `horizontal`, `vertical` and `move`, which you can rebind, and your own

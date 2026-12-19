@@ -11,7 +11,7 @@ directory.
 | `info [folder] [--json]` | Scenes (which starts, which are in the build), scripts and their status, assets, the build title |
 | `run [folder] [--scene S] [--seconds N \| --frames N] [--input steps.json] [--watch path]… [--seed N] [--save data.json] [--json]` | Plays a scene headlessly and reports script errors, console output, where objects ended up and the save data |
 | `screenshot [folder] [--scene S] [--out shot.png] [--width W --height H] [--seconds N] [--input steps.json]` | Renders a scene through its camera into a PNG, after playing it for `--seconds` |
-| `build [folder] [--out Game.zip\|game.html] [--physics always] [--compress-textures]` | Builds the game as **Build** does: one `index.html` with the runtime and the build scenes, zipped, or the bare page. Games that use no physics are built without it (4.4 MB smaller) unless `--physics always`; `--compress-textures` turns PNG and JPEG textures into KTX2 |
+| `build [folder] [--out Game.zip\|game.html] [--physics always] [--compress-textures\|--compress-textures-always]` | Builds the game as **Build** does: one `index.html` with the runtime and the build scenes, zipped, or the bare page. Games that use no physics are built without it (4.4 MB smaller) unless `--physics always`; `--compress-textures` turns PNG and JPEG textures into KTX2 when that makes the game smaller, `--compress-textures-always` whatever the download |
 | `tool [folder] <name> ['{json}']`, `tool --list` | Runs one of the MCP server's tools, e.g. `messier tool . set_transform '{"object": "Cube", "position": [0, 2, 0]}'` |
 | `mcp [folder]` | The MCP server for coding agents (below) |
 
