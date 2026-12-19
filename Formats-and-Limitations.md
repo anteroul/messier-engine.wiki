@@ -27,7 +27,7 @@
 - **Rendering:** up to 4,096 lights in view at a time: past that, the nearest and strongest ones (every directional
   light counts). Each pixel only works through the lights that reach it (clustered lighting), so many small lights are
   cheap, but a pixel that many lights reach still pays for each. Large groups of look-alike meshes (16 or more) are culled on the GPU where
-  the browser supports it, so the draw counts in the viewport's stats (instances, triangles, culled) trail the view by a
+  the browser supports it, and the ones nearer surfaces hide aren't drawn (occlusion culling), so the draw counts in the viewport's stats (instances, triangles, culled, occluded) trail the view by a
   few frames. Blended materials are sorted per object, not per triangle, so
   intersecting or self-overlapping transparent meshes can draw in the wrong
   order, and they cast no shadows. Shadows from one directional light, and from
