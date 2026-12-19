@@ -131,8 +131,10 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   **Compress in builds** (right-click it in the Assets panel) opts it out. *When smaller* only keeps what makes the game
   smaller: an image whose KTX2 would be bigger stays as it is, and if all the savings together don't repay the KTX2
   transcoder the game would carry (about 1.1 MB), nothing is compressed (the status says so). *Always* keeps every
-  texture compressed, for the GPU memory, whatever the download. It makes builds slower. The project
-  inside the page is compressed either way. The settings and the game title are saved with the project.
+  texture compressed, for the GPU memory, whatever the download. It makes builds slower. *Assets: Separate files*
+  keeps the large assets (models, images, sounds, terrain) as files beside the page in the zip, each loaded when the
+  first scene that needs it loads: a faster start on a web host such as itch.io, but the game must then be served over
+  HTTP (opened from the disk, it says so). The project inside the page is compressed either way. The settings and the game title are saved with the project.
 - **Input actions:** **☰ → Input…** lists the actions scripts read by name (`input.pressed('jump')`,
   `input.vector('move')`): the built-in `horizontal`, `vertical` and `move`, which you can rebind, and your own
   buttons, axes and vectors. Add a control with ＋: *Press a key or button…* takes the next key, mouse button or
