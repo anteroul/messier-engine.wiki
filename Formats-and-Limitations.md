@@ -8,10 +8,15 @@
   `KHR_materials_unlit`, `KHR_lights_punctual`, cameras, skins (four joints per
   vertex), morph targets (position and normal offsets, `extras.targetNames`) and
   animations of translation, rotation, scale and morph weights, and geometry compressed with
-  `EXT_meshopt_compression` (what gltfpack writes; fallback buffers are skipped). **Not supported:**
+  `EXT_meshopt_compression` (what gltfpack writes; fallback buffers are skipped), and KTX2 textures through
+  `KHR_texture_basisu`. **Not supported:**
   morphed tangents and UVs, stored tangents (normal maps derive them per pixel),
-  a second UV set, texture transforms, Draco and Basis compression (the loader reports a
+  a second UV set, texture transforms, Draco compression (the loader reports a
   clear error).
+- **KTX2 textures** (`.ktx2`, Basis Universal ETC1S or UASTC): import like other images and stay compressed on the GPU
+  as BC7, ASTC 4×4 or ETC2, whichever it supports (plain RGBA on one with none, or for a size that isn't a multiple of
+  4). Mip levels come from the file, so encode them with mips. A built game that uses KTX2 textures carries Basis
+  Universal's transcoder (about 1 MB more). HDR KTX2 files aren't supported: use `.hdr` for HDR skies.
 - **OBJ/MTL:** `v/vt/vn/f` (polygons are fan-triangulated, negative indices
   allowed), `o`/`g`/`usemtl` groups, `Kd`, `Ke`, `Ns`, `d`/`Tr`, `Pm`/`Pr`,
   `map_Kd`, `map_Ke` and normal maps (`norm`, or `map_Bump`/`bump` as Blender writes

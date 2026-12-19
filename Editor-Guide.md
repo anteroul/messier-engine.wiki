@@ -253,7 +253,7 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
 - **2D shapes, images and text:** **＋ Add → 2D** creates a rectangle, ellipse,
   polygon, image or text standing in front of the view, a *Screen Image (HUD)*
   in the middle of the screen, or a *Screen Text (HUD)* label in the viewport's
-  top-left corner. An image's **Load…** imports a PNG, JPEG or WebP as a project
+  top-left corner. An image's **Load…** imports a PNG, JPEG, WebP or KTX2 as a project
   asset (▾ picks one already in the project); *Keep aspect* fits it in the width and height without stretching it,
   *Region* shows part of it (a sprite sheet frame), *Border* nine-slices it (corners in image pixels keep their size
   while the edges and middle stretch, for frames and panels; *Border scale* sizes them in world space), *Flip X* / *Flip
