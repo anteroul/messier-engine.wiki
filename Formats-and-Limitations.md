@@ -7,9 +7,10 @@
   `KHR_materials_emissive_strength`), alpha mask, double-sided,
   `KHR_materials_unlit`, `KHR_lights_punctual`, cameras, skins (four joints per
   vertex), morph targets (position and normal offsets, `extras.targetNames`) and
-  animations of translation, rotation, scale and morph weights. **Not supported:**
+  animations of translation, rotation, scale and morph weights, and geometry compressed with
+  `EXT_meshopt_compression` (what gltfpack writes; fallback buffers are skipped). **Not supported:**
   morphed tangents and UVs, stored tangents (normal maps derive them per pixel),
-  a second UV set, texture transforms, Draco/meshopt/Basis compression (the loader reports a
+  a second UV set, texture transforms, Draco and Basis compression (the loader reports a
   clear error).
 - **OBJ/MTL:** `v/vt/vn/f` (polygons are fan-triangulated, negative indices
   allowed), `o`/`g`/`usemtl` groups, `Kd`, `Ke`, `Ns`, `d`/`Tr`, `Pm`/`Pr`,
