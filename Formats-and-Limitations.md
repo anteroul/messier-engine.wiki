@@ -17,8 +17,9 @@
   as BC7, ASTC 4×4 or ETC2, whichever it supports (plain RGBA on one with none, or for a size that isn't a multiple of
   4). Mip levels come from the file, so encode them with mips. A built game that uses KTX2 textures carries Basis
   Universal's transcoder (about 1 MB more). HDR KTX2 files aren't supported: use `.hdr` for HDR skies. Build
-  Settings' *Compress textures* converts standalone PNG and JPEG images only (WebP too in the editor, not in
-  `messier build`); textures inside `.glb` files stay as they are.
+  Settings' *Compress textures* converts PNG and JPEG images and the PNG and JPEG textures inside `.glb` models (WebP
+  images too in the editor, not in `messier build`); `.gltf` models with separate image files, and `.glb` models with
+  several buffers or meshopt compression, keep their textures as they are.
 - **OBJ/MTL:** `v/vt/vn/f` (polygons are fan-triangulated, negative indices
   allowed), `o`/`g`/`usemtl` groups, `Kd`, `Ke`, `Ns`, `d`/`Tr`, `Pm`/`Pr`,
   `map_Kd`, `map_Ke` and normal maps (`norm`, or `map_Bump`/`bump` as Blender writes
