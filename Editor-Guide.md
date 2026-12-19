@@ -202,6 +202,11 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   copies (up to three, each about half the triangles) as it gets small on screen, and its shadow one level coarser.
   The copies are made automatically the first time and aren't saved; the hint lists their triangle counts. Hard-edged
   meshes like cubes, very small meshes, and skinned or morphing ones get none.
+- **LOD Group:** for hand-made levels, **+ Add… → LOD Group** on the object whose children are the levels, the most
+  detailed first. Each level has the smallest screen size it's drawn down to (about the share of half the screen's
+  height the group covers); **＋ Level** / **− Level** change how many children count, children past them are always
+  drawn, and *Cull below last* draws nothing once the group is smaller than the last level. The section shows which
+  level is drawn now. glTF models with `MSFT_lod` import as an LOD group.
 - **Fog:** the scene's *Fog* section fades surfaces into its *Color* with distance. *Density* is how thick it is
   (0 turns it off; about 0.002 for haze over a valley, 0.02 for thick fog), *Start* how far from the camera it begins,
   *Height falloff* how fast it thins above *Height* (0: the same everywhere; around 0.01 to 0.05 keeps it lying in
