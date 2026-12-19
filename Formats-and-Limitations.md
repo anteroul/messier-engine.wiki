@@ -36,7 +36,7 @@
   scenery. Water volumes are level boxes, and bodies float as eight parts of
   their collider's box (a sphere or a hull floats roughly). A slider joint's two bodies must
   start turned the same way. Rapier's WebAssembly adds about 4.5 MB (1.8 MB
-  gzipped) to the editor and to every built game.
+  gzipped) to the editor and to every built game that uses physics (games that don't are built without it).
 - **Skies:** panoramas are PNG, JPEG or WebP (8-bit, so *Brightness* stands in for real sky radiance) or Radiance
   `.hdr` (full brightness; top-down files with the usual run-length encoding, not `.exr`). Nothing occludes the sky
   light, so it reaches inside closed rooms too.

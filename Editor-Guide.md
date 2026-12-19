@@ -122,8 +122,10 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   and the scenes and imported models they use, all inline. Open it in a
   WebGPU browser or upload it to any static host (itch.io, GitHub Pages…). The
   game plays through each scene's camera, full window, with the keyboard, mouse, gamepads and touch
-  going to scripts. Script errors go to the browser console. The settings
-  and the game title are saved with the project.
+  going to scripts. Script errors go to the browser console. *Physics* is *When used* by default: a game whose
+  scenes, prefabs and scripts don't use physics is built without the physics engine, about 4.4 MB smaller (the hint
+  says which it will be); *Always* includes it anyway, for a script that makes physics objects in a way the check
+  can't see. The project inside the page is compressed. The settings and the game title are saved with the project.
 - **Input actions:** **☰ → Input…** lists the actions scripts read by name (`input.pressed('jump')`,
   `input.vector('move')`): the built-in `horizontal`, `vertical` and `move`, which you can rebind, and your own
   buttons, axes and vectors. Add a control with ＋: *Press a key or button…* takes the next key, mouse button or
