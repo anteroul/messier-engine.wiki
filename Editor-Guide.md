@@ -125,7 +125,11 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   going to scripts. Script errors go to the browser console. *Physics* is *When used* by default: a game whose
   scenes, prefabs and scripts don't use physics is built without the physics engine, about 4.4 MB smaller (the hint
   says which it will be); *Always* includes it anyway, for a script that makes physics objects in a way the check
-  can't see. The project inside the page is compressed. The settings and the game title are saved with the project.
+  can't see. **Compress textures** turns the project's PNG and JPEG textures into KTX2 in the game: smaller downloads
+  and four times less GPU memory, each encoded for its use (base colors small; normal and other data maps sharper and
+  kept linear; the sky sharper). UI images stay as they are, and an image's **Compress in builds** (right-click it in the
+  Assets panel) opts it out. It makes builds slower, and the game carries the KTX2 transcoder (about 1 MB). The project
+  inside the page is compressed either way. The settings and the game title are saved with the project.
 - **Input actions:** **☰ → Input…** lists the actions scripts read by name (`input.pressed('jump')`,
   `input.vector('move')`): the built-in `horizontal`, `vertical` and `move`, which you can rebind, and your own
   buttons, axes and vectors. Add a control with ＋: *Press a key or button…* takes the next key, mouse button or
