@@ -91,7 +91,9 @@ index.html              Editor shell (toolbar, panels, canvas)
 src/main.ts             Entry point: creates the engine and editor, restores the autosave or builds the demo project
 src/demoProject.ts      The demo project: Main, the showcase scenes, scripts, sample models, build order
 src/demo.ts             Demo scene content
-src/demos/              Showcase games (Arcade, Neon Run, Topple, Starfall)
+src/demos/              The example projects' builders, one folder each, and the demo project's games:
+  arcade/               Showcase games of the demo project (Arcade, Neon Run, Topple, Starfall) and their helpers (shared.ts)
+  materialLab/ twilightHeist/ aquarium/ waterworks/ outpost/ lanternfall/   The example projects (below)
 docs/scripting.md       Scripting API: components, lifecycle, transform, signals, Time
 src/engine/             The engine (no DOM dependencies except the canvas)
   engine.ts             Main loop: fixed steps → update → animators → lateUpdate → matrices → render → destroys; active scene
@@ -176,23 +178,23 @@ src/editor/             Editor UI (plain DOM, no framework)
   hierarchy.ts inspector.ts ui.ts history.ts orbitControls.ts editor.css
 public/oauth-callback.html  Where OpenRouter's sign-in returns to; it hands the code to the editor's window
 public/models/          Sample assets (lantern.glb, icosahedron.obj/.mtl, material-lab.glb, tentacle.glb, blob.glb, outpost.glb, lanternfall.glb)
-src/materialLab/        The Material Lab example project's scenes and scripts
+src/demos/materialLab/  The Material Lab example project's scenes and scripts
 examples/Demo/          The demo project as a project folder, its own git repository (npm run generate:demo; ignored)
 examples/MaterialLab/   The Material Lab project folder, its own git repository (npm run generate:materials; ignored)
-src/twilightHeist/      The Twilight Heist example project (a stealth game showing shadows and transparency)
+src/demos/twilightHeist/ The Twilight Heist example project (a stealth game showing shadows and transparency)
 examples/TwilightHeist/ The Twilight Heist project folder, its own git repository (npm run generate:heist; ignored)
-src/aquarium/           The Aquarium example project (a reef whose creatures show off the animation system)
+src/demos/aquarium/     The Aquarium example project (a reef whose creatures show off the animation system)
 examples/Aquarium/      The Aquarium project folder, its own git repository (npm run generate:aquarium; ignored)
-src/waterworks/         The Waterworks example project (a physics platformer: controller, joints, water, CCD…)
+src/demos/waterworks/   The Waterworks example project (a physics platformer: controller, joints, water, CCD…)
 examples/Waterworks/    The Waterworks project folder, its own git repository (npm run generate:waterworks; ignored)
 src/agent/              Agent tools shared by the assistant and the MCP server: tools.ts (with a ChangeSet per call, changes.ts),
                         fields.ts (what each component's set_… tool takes), describe.ts (object paths, scene descriptions), schema.ts,
                         inputTools.ts, audioTools.ts, navigationTools.ts (project input actions, mixer buses, navmesh checks)
 src/cli/                The `messier` command line's engine-side logic: check, session (a project folder for agents), mcp,
                         run (headless plays), screenshot (+ png.ts), build, newProject; scripts/messier.mjs runs it
-src/outpost/           The Outpost example project (a first-person shooter built from an imported kit and prefabs)
+src/demos/outpost/      The Outpost example project (a first-person shooter built from an imported kit and prefabs)
 examples/Outpost/       The Outpost project folder, its own git repository (npm run generate:outpost; ignored)
-src/lanternfall/        The Lanternfall example project (a night valley past the renderer's limits; the Phase 5 benchmark)
+src/demos/lanternfall/  The Lanternfall example project (a night valley past the renderer's limits; the Phase 5 benchmark)
 examples/Lanternfall/   The Lanternfall project folder, its own git repository (npm run generate:lanternfall; ignored)
 CHANGELOG.md            Changes per version; npm run release -- <patch|minor|major> cuts a version
 scripts/                messier.mjs (the `messier` command line), messier-types.mjs + types-plugin.mjs (messier.d.ts for project folders),
