@@ -189,6 +189,10 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   highlights and fine textures, slightly softer) and sets *Bloom* (0 is off), its
   *Threshold* (how bright light must be to glow) and *Scatter* (how far it spreads).
   The demo's glowing orb uses bloom.
+- **Levels of detail:** an object with a mesh has a *Level of detail* checkbox: on, the mesh is drawn as simplified
+  copies (up to three, each about half the triangles) as it gets small on screen, and its shadow one level coarser.
+  The copies are made automatically the first time and aren't saved; the hint lists their triangle counts. Hard-edged
+  meshes like cubes, very small meshes, and skinned or morphing ones get none.
 - **Fog:** the scene's *Fog* section fades surfaces into its *Color* with distance. *Density* is how thick it is
   (0 turns it off; about 0.002 for haze over a valley, 0.02 for thick fog), *Start* how far from the camera it begins,
   *Height falloff* how fast it thins above *Height* (0: the same everywhere; around 0.01 to 0.05 keeps it lying in

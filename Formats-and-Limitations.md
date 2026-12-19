@@ -40,6 +40,9 @@
 - **Skies:** panoramas are PNG, JPEG or WebP (8-bit, so *Brightness* stands in for real sky radiance) or Radiance
   `.hdr` (full brightness; top-down files with the usual run-length encoding, not `.exr`). Nothing occludes the sky
   light, so it reaches inside closed rooms too.
+- **Levels of detail:** made by the engine's own simplifier on first use (a large mesh takes a moment), and never
+  for skinned or morphing meshes; UV seams and hard edges stay where they are, which limits how far such meshes
+  simplify. No hand-made levels (`MSFT_lod`) yet.
 - **Fog:** exponential fog with an optional height falloff, the same color everywhere: no light shafts or fog lit
   by lamps, and a flat-color background isn't fogged.
 - **Audio:** no reverb or doppler; the only effect is a bus's low-pass filter.
