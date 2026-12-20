@@ -20,6 +20,7 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
 | `Ctrl+D` / `Del` | Duplicate / delete the selection (copies go right after their originals, named `Cube (1)`…) |
 | `Ctrl+X` / `Ctrl+C` / `Ctrl+V` / `Ctrl+Shift+V` | Cut / copy / paste objects / paste as child of the active object (while the hierarchy or viewport has focus) |
 | `Ctrl+A` | Select all objects (while the hierarchy or viewport has focus) |
+| `Ctrl+F` | Search the hierarchy by name (the Assets panel's search while it has focus). The hierarchy shows the matches with their parents; `Enter` selects every match, `Esc` clears the search |
 | `P` | Play / stop (during Play, plain keys go to scripts; `Esc` stops) |
 | `Ctrl+E` | Switch between the **Scene** and **Scripts** tabs |
 | `Ctrl+I` | The assistant (**✦ AI**): sign in to an AI provider, then describe changes for it to make (see [The assistant](Assistant)) |
