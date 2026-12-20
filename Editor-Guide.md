@@ -47,7 +47,7 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
 
   ```
   MyGame/
-    project.json          name, build settings, start scene, input actions, mixer buses
+    project.json          name, build settings, start scene, input actions, mixer buses, quality
     scenes/Main.messier   one file per scene (JSON)
     scripts/Player.ts     one file per script
     assets/               imported models, images and sounds, and prefabs (*.prefab), in any subfolders
@@ -135,7 +135,13 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   texture compressed, for the GPU memory, whatever the download. It makes builds slower. *Assets: Separate files*
   keeps the large assets (models, images, sounds, terrain) as files beside the page in the zip, each loaded when the
   first scene that needs it loads: a faster start on a web host such as itch.io, but the game must then be served over
-  HTTP (opened from the disk, it says so). The project inside the page is compressed either way. The settings and the game title are saved with the project.
+  HTTP (opened from the disk, it says so). The project inside the page is compressed either way. **Quality** is the
+  tier the game starts at: *Auto* (the default) starts at medium on phones and tablets, low without a graphics card and
+  high otherwise, then steps down after slow frames and back up after a stretch at full speed; *High*, *Medium* or *Low*
+  stay put. Lower tiers render fewer pixels, with smaller shadow maps, fewer lights, coarser levels of detail sooner,
+  fewer particles and (low) no bloom; scripts can change it with `quality.set()`. In Play, the quality menu at the
+  bottom right of the viewport previews another tier (the stats line shows the one in use); the editor's own view is
+  always high. The settings and the game title are saved with the project.
 - **Input actions:** **☰ → Input…** lists the actions scripts read by name (`input.pressed('jump')`,
   `input.vector('move')`): the built-in `horizontal`, `vertical` and `move`, which you can rebind, and your own
   buttons, axes and vectors. Add a control with ＋: *Press a key or button…* takes the next key, mouse button or

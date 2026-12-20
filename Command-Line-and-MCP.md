@@ -71,14 +71,14 @@ Other clients take the same command in their configuration (`"command": "node"`,
 
 - **Look:** `get_project`, `get_scene` (settings and objects, by path like `Player/Body` or id like `#12`),
   `get_objects` (every component's fields), `find_objects`, `list_assets`, `read_script`, `get_input_actions`,
-  `get_audio_buses`, `get_2d_layers`, `check_project`, `bake_nav_mesh` (what's walkable), `find_path` (where an agent would walk).
+  `get_audio_buses`, `get_2d_layers`, `get_quality`, `check_project`, `bake_nav_mesh` (what's walkable), `find_path` (where an agent would walk).
 - **Change:** `create_object`, `place_asset` (models, prefabs, sounds), `duplicate_objects`, `delete_objects`,
   `update_object` (rename, show/hide, shadows, levels of detail, reparent), `set_transform`, `set_mesh`, a `set_…` tool per component (material,
   light, camera, rigid body, joint, character controller, water volume, LOD group, foliage, terrain, particle system, 2D shape, 2D image, 2D text, button,
   toggle, slider, progress bar, text field, dropdown, virtual stick, layout 2D, mask 2D, scene streamer, audio source, animator, NavMesh surface, agent and obstacle),
   `remove_component`, `add_behaviour` / `update_behaviour` / `remove_behaviour`, `set_scene_settings` (sky, ambient,
   post-processing, fog, gravity), `write_script` / `delete_script`, `create_scene`, `set_input_action` /
-  `remove_input_action` (the project's input actions), `set_audio_bus` / `remove_audio_bus` (its mixer), `set_2d_layers` (its 2D layers).
+  `remove_input_action` (the project's input actions), `set_audio_bus` / `remove_audio_bus` (its mixer), `set_2d_layers` (its 2D layers), `set_quality` (the quality level its game starts at).
 - **Animate:** `create_animation_clip` (a new `.anim` clip, optionally on an object's animator, or an editable copy of a
   model's clip), `set_animation_keys` / `remove_animation_keys` (keys of any property the Timeline animates: rotations in
   Euler degrees; linear, step or cubic with tangents), `set_animation_clip` (labels, events, frame rate),
