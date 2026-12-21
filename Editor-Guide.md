@@ -29,6 +29,8 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
 | `Ctrl+Shift+B` | Build settings: choose the game's scenes and download it as a `.zip` |
 | `Ctrl+,` | Preferences (also **☰ → Preferences…**): theme (dark, light or the system's), code font size, snap steps, viewport camera speeds, grid at start, mute, panel layout; kept in the browser, not the project |
 | `Ctrl+/` / `Tab` | In the code editor: toggle comment / indent (`Shift+Tab` outdents) |
+| `Ctrl+F` (Scripts tab) | Find in the open script: every match is highlighted; `Enter` / `Shift+Enter` (or `F3` / `Shift+F3`) go to the next / previous one, and the bar's **Aa**, **ab** and **.\*** buttons match case, whole words or a regular expression. `Esc` closes it, leaving the match selected |
+| `Ctrl+Shift+F` | Search the code of every script (opens the Scripts tab). The matching lines replace the script list, grouped by script; click one (or press `Enter` for the first) to open its script there. `Esc` clears the search |
 | `G` / `H` | Toggle grid / light and camera helpers |
 | `C` | Look through the scene camera (Play turns this on) |
 | `2` | Switch between the 3D view and the 2D view, where the game's UI is shown and edited |
@@ -164,7 +166,9 @@ The controls, panels and workflows of the Messier editor. Press `?` in the edito
   the camera (`C`) and Play show the UI too.
 - **UI:** **＋ Add → UI** adds a Button, Toggle, Slider, Progress Bar, Text Field, Dropdown, a Menu (buttons in a
   column under a Layout2D), a Scroll Area or a Virtual Stick, in screen space, and switches to the 2D view. Drag them
-  there (a menu by any of its buttons); with nothing selected, *UI height* sets the view height the UI is laid out for.
+  there (a menu by any of its buttons); with nothing selected, *UI height* sets the view height the UI is laid out for,
+  and *UI width* its width (the UI then shrinks to fit narrower screens, such as a phone in portrait, instead of
+  running off the sides).
   In Play they take clicks, taps and the keyboard or gamepad focus; a clicked Text Field takes typing (Esc lets go of
   it, a second Esc stops Play), and an open Dropdown's list draws over everything. A widget's *Image* rows (▾ picks
   one of the project's images, **Load…** imports one) draw it with images instead of its shapes, nine-sliced by
